@@ -35,3 +35,8 @@ Match the prompt to the learner's study goal:
 - Asking "teach me X step by step" without forbidding spoilers, which makes the AI dump a 1,500-word textbook lecture the learner passively skims.
 - Allowing the AI to give away the key insight in the very first hint.
 - Generating overly easy questions that create an illusion of competence instead of testing boundary cases.
+
+## Micro-Exemplar (Bad -> Good)
+
+- **Bad**: `Be a great math tutor and teach me how to solve epsilon-delta limit proofs step by step.`
+- **Good**: `Act as a strict Calculus I peer tutor. I will paste a limit proof and my attempt. Rules: (1) Never give the full proof unless I explicitly type "show full solution". (2) First ask where I am stuck or diagnose the exact flawed line in my attempt. (3) Escalate hints only on request: Level 1 theorem/definition nudge -> Level 2 next single algebraic setup -> Level 3 simpler parallel example. Keep replies direct and skip empty praise.`

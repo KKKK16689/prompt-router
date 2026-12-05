@@ -12,10 +12,11 @@
 2. **一招鲜通吃**：写代码需要 I/O 契约与边界条件，做海报需要网格版式与物理光影交互，刷题自学需要刻意隐藏答案——不同领域的底层提示词逻辑截然不同，套用同一套模板必然全线平庸。
 
 `prompt-router` 采用 **单入口路由 + 13 份独立领域手册** 的架构：
-- **平时零污染**：对外只暴露 1 个清晰技能入口，彻底杜绝多技能互抢触发；仅在路由命中特定场景时才按需读取对应手册。
+- **平时零污染**：对外只暴露 1 个极简技能入口（frontmatter 元数据高度压缩），彻底杜绝多技能互抢触发与常驻 Token 浪费；仅在路由命中特定场景时才按需读取对应手册。
+- **目标模型与工具适配**：自动区分普通对话 LLM、原生推理模型（Gemini Thinking / o3 / R1）、自然语言生图/视频工具（Nano Banana / Flux / Veo / Sora）与标签参数型工具（Midjourney / Suno），输出贴合目标语法的 Prompt。
 - **支持复合挂载**：面对跨领域需求（例如“带数据可视化的深度商业调研”），可同时加载 2–3 份手册融合约束。
-- **三模式运行**：自动识别 **从零起草（Draft）**、**现有提示词改写（Refactor）** 以及 **基于失败输出的定向诊断重构（GEPA Diagnosis）**。
-- **反废话底层纪律**：严格遵守按复杂度分档（简单任务绝不过度扩写）、零占位符（绝不输出 `[请在此处填入...]`）、数据与指令隔离。
+- **三模式运行**：自动识别 **从零起草（Draft）**、**现有提示词改写（Refactor）** 以及 **基于失败输出的定向诊断重构（GEPA Diagnosis，内置独立诊断手册 `references/gepa.md`）**。
+- **反废话底层纪律**：严格遵守按复杂度分档（简单任务绝不过度扩写）、零懒人占位符（明确区分运行时变量 `{{var}}` 与防幻觉标记）、数据与指令隔离。
 
 ---
 
@@ -43,15 +44,18 @@
 
 ```text
 prompt-router/
-├── SKILL.md                  # 主路由指令与全局纪律（Agent Skill 入口）
+├── SKILL.md                  # 主路由指令、目标工具适配与全局纪律（Agent Skill 入口）
 ├── README.md                 # 项目说明文档
 ├── LICENSE                   # MIT 开源协议
 ├── .gitignore
-└── references/               # 13 份按需加载的领域手册
+├── evals/
+│   └── cases.md              # 16 条回归评测用例（触发边界 / 复合路由 / 工具适配 / GEPA）
+└── references/               # 13 份领域手册 + 1 份通用 GEPA 诊断手册（按需加载）
     ├── academic.md
     ├── business.md
     ├── coding.md
     ├── data.md
+    ├── gepa.md               # 跨领域失败轨迹诊断与迭代手册
     ├── media.md
     ├── research.md
     ├── simulate.md
@@ -77,7 +81,19 @@ git clone https://github.com/KKKK16689/prompt-router.git
 
 ### 2. 挂载到你的 Agent 工具
 
-将整个 `prompt-router/` 文件夹复制或软链接到对应客户端的技能目录（例如工作区 `.agent/skills/prompt-router` 或全局 skills 目录），客户端即可自动读取 `SKILL.md` 中的元数据并在需要时触发。
+将整个 `prompt-router/` 文件夹复制或软链接到对应客户端的技能目录（例如工作区 `.agents/skills/prompt-router` 或 Antigravity 全局技能目录 `~/.gemini/config/skills/prompt-router`），客户端即可自动读取 `SKILL.md` 中的元数据并在需要时触发。
+
+推荐使用软链接 / 目录联接，方便拉取或修改仓库后自动同步：
+
+```powershell
+# Windows (PowerShell，无需管理员权限)
+New-Item -ItemType Junction -Path "$HOME\.gemini\config\skills\prompt-router" -Target "<你的本地路径>\prompt-router"
+```
+
+```bash
+# macOS / Linux
+ln -s "<你的本地路径>/prompt-router" "$HOME/.gemini/config/skills/prompt-router"
+```
 
 ### 3. 日常使用示例
 

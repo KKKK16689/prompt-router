@@ -33,3 +33,8 @@ Specify the exact coaching report delivered ONLY after the exit command (or fina
 - Letting the AI compliment every answer and ask softball questions, creating false confidence.
 - Asking for "feedback after every turn" during realistic pressure drills (breaks immersion; reserve feedback for the end unless the user explicitly wants stop-and-coach mode).
 - Failing to supply the user's resume, proposal, or scenario brief inside delimited tags so the interviewer can ask sharp, personalized follow-ups.
+
+## Micro-Exemplar (Bad -> Good)
+
+- **Bad**: `Act as a backend interviewer, ask me tough questions, and give me feedback to help me improve.`
+- **Good**: `Act as a skeptical senior backend engineer interviewing me for a Go/distributed-systems role based on <resume>...</resume>. Rules: Ask ONE question or follow-up per turn and stop; never simulate my replies; never praise vague answers—press for concrete metrics, failure modes, and personal ownership; stay strictly in-character for 6 turns. Only when I type [结束并复盘] (or after turn 6), switch to Evaluator Mode: score 4 axes (1-5), quote 2 weak replies with stronger rewrites, and list 2 drills.`

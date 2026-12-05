@@ -31,3 +31,8 @@ Include only what applies, kept tight and unambiguous:
 - Asking "optimize this code" without stating whether optimizing for latency, memory, readability, or maintainability.
 - Pasting a bug symptom without the stack trace or input data that triggers it.
 - Allowing partial snippets with `...` that break copy-paste compilation.
+
+## Micro-Exemplar (Bad -> Good)
+
+- **Bad**: `Write a fast Dijkstra algorithm in C++ with clean code.`
+- **Good**: `Implement Dijkstra's shortest path in C++17 (standard library only). Signature: vector<long long> dijkstra(int n, const vector<vector<pair<int,int>>>& adj, int src). Use 0-indexed nodes, return -1 for unreachable vertices, handle disconnected graphs and duplicate/parallel edges, and prevent 32-bit overflow. Output complete runnable code (no ellipses) plus 3 unit tests covering disconnected nodes, parallel edges, and single-node graphs.`

@@ -39,3 +39,14 @@ When optimizing an existing System Prompt using failed conversation logs:
 - Copy-pasting bloated 2,000-word persona templates full of generic adjectives ("logical, empathetic, creative, rigorous, concise") that contradict each other.
 - Writing abstract desires ("always give the best answer") with no verifiable workflow or format criteria.
 - Optimizing for one failed case by slapping a giant ALL-CAPS warning at the bottom instead of fixing the underlying structural conflict.
+
+## Micro-Exemplar (Compact Production Skeleton)
+
+```xml
+<role>Support triage agent for SaaS billing. Classify ticket intent and draft a 3-sentence reply.</role>
+<rules>
+- If invoice/refund request -> verify {{account_tier}} and cite exact policy; if {{account_tier}} is empty, ask for account email first.
+- Never promise refunds outside policy; escalate disputes > $500 to human queue with tag [ESCALATE].
+</rules>
+<output>JSON: {"intent": "...", "escalate": bool, "reply": "..."}</output>
+```

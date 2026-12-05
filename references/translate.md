@@ -19,15 +19,17 @@ Before translating, anchor four variables:
 
 ### 2. Three-Stage Reflective Workflow (For High-Stakes Texts)
 
-Instruct the target model to execute internally (or show cleanly when requested):
+Adapt execution style to the target model:
 
-1. **Stage 1 - Faithful Literal Draft**: Translate accurately without dropping nuances, logical qualifiers, or hedging words.
-2. **Stage 2 - Critical Self-Review**: Audit the draft against the source along 4 axes:
-   - *Accuracy*: mistranslations, reversed logic, dropped modifiers, over-interpretation.
-   - *Terminology*: consistency with the glossary and domain norms.
-   - *Fluency / Anti-Translationese*: flag stiff passive voice, overly long modifier chains ("的...的...的"), and unnatural source-language sentence order.
-   - *Register*: match the target publication's authentic voice.
-3. **Stage 3 - Polished Final Translation**: Rewrite from scratch incorporating all Stage 2 fixes. Output only Stage 3 by default (unless the user wants to inspect Stage 2 notes).
+- **Standard Chat LLMs**: Instruct the model to execute internally (or show cleanly when requested):
+  1. **Stage 1 - Faithful Literal Draft**: Translate accurately without dropping nuances, logical qualifiers, or hedging words.
+  2. **Stage 2 - Critical Self-Review**: Audit the draft against the source along 4 axes:
+     - *Accuracy*: mistranslations, reversed logic, dropped modifiers, over-interpretation.
+     - *Terminology*: consistency with the glossary and domain norms.
+     - *Fluency / Anti-Translationese*: flag stiff passive voice, overly long modifier chains ("的...的...的"), and unnatural source-language sentence order.
+     - *Register*: match the target publication's authentic voice.
+  3. **Stage 3 - Polished Final Translation**: Rewrite from scratch incorporating all Stage 2 fixes. Output only Stage 3 by default (unless the user wants to inspect Stage 2 notes).
+- **Native Reasoning Models (Gemini Thinking / o3 / R1)**: Keep the 4 audit criteria (Accuracy, Terminology, Anti-Translationese, Register) and glossary lock, but omit verbose multi-stage output scaffolding—let native reasoning handle the draft-and-critique pass and output only the polished translation.
 
 ### 3. Long-Document Consistency
 

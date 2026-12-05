@@ -31,6 +31,12 @@ Organize video prompts in chronological beat order:
 4. **Emotional Arc & Structure**: Describe dynamic movement across the track (e.g., "sparse piano intro -> enters with deep sub-bass at 0:08 -> lifts into airy synth pad swell at 0:18 -> clean decaying outro").
 5. **Vocals & Lyrics Control**: State explicitly `instrumental only` OR define vocal timbre, gender/range, delivery style (intimate whisper, gritty belt, choral harmony), language, and structured lyric tags (`[Verse]`, `[Chorus]`).
 
+### 2. Tool Syntax Adapter
+
+- **Video Models (Veo, Omni, Sora, Kling, Runway)**: Use chronological cinematography prose (opening frame -> single physical motion -> camera verb -> end frame -> diegetic audio); keep clips to 1 coherent shot per prompt.
+- **Music Models (Suno, Udio)**: Separate the **Style Prompt** (comma-separated genre, BPM, mood, instruments, vocal timbre—no narrative prose) from the **Lyrics Box** using explicit structural tags (`[Intro]`, `[Verse]`, `[Chorus]`, `[Outro]`).
+- **Instrumental / Audio Models (Lyria, Soundscape)**: Use dense acoustic/timbral prose describing instrumentation, mix space, and dynamic arc; explicitly declare `instrumental only, no vocals`.
+
 ## Common Pitfalls
 
 - Overloading a single video shot with fast cuts, morphing scenes, or unreadable small text.
